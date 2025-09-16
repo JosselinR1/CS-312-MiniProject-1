@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel = "stylesheet" href="/styles.css">
+<title>Blog Web</title>
+</head>
+ <body>
+    <!--step 3-->
+    <h1>Blog Web</h1> 
+    <h2>CREATE YOUR OWN POST</h2>
+    <form action="/new" method="POST">
+        <input type="text" name="author" placeholder="Author" required>
+        <input type="text" name="title" placeholder="Title" required>
+        <textarea name="content" placeholder="Create your post" required></textarea>
+        <button type=" submit">Submit</button>
+    </form>
+
+    <!--step 4-->
+    <h2>POSTS</h2>
+    <% if (posts.length === 0)
+        {
+            %> <p>No posts yet.</p><% 
+        } else { %>
+        <ul>
+          <% posts.forEach(post => { %>
+            <li>
+              <h3><%= post.title %></h3>
+              <p><%= post.content %></p>
+              <small>By <%= post.author %> on <%= post.createdAt %></small><br>
+    
+                <!--Step 5-->
+                <form action="/edit/<%= post.id %>" method="GET" style="display:inline;">
+                    <button type="submit">EDIT</button>
+                </form>
+
+                <!--Step 6-->
+                <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+         <% }) %>
+        </ul>
+    <% } %>
+</body>
+</html>
